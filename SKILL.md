@@ -244,6 +244,17 @@ python "$SKILL/scripts/check_result.py" \
 理由与输出版本分别记录。**原 deck 从不覆盖。** 标题/文字中的数值须在该操作的源引文中出现；
 文本备注不能重复页内主张。只有被明确指向的形状内容或版式才允许改变。
 
+**起始 deck 的页模型也保存原页号和真实形状名**，不把原形状改名成 `sb-*` 来冒充新生成页：
+
+```json
+{"id":"s02", "source_slide_number":2,
+ "title_shape_name":"Title 1", "body_shape_name":"Content Placeholder 2"}
+```
+
+名称来自 inspect 的实际形状清单。已有图片用 asset 的 `shape_name` 标识，必要时用
+`caption_shape_name` 对应图注；已有表格写 `table.shape_name`。外部图的来源 id 必须在 source footer
+或来源图注中保留；从模板新建页继续使用原来的 `sb-asset-*` 与 `sb-caption-*` 标识。
+
 | op | 作用与适用条件 |
 |---|---|
 | `retitle` | 一页 title placeholder 的文本；源定位与数值检查必做 |

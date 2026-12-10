@@ -92,6 +92,24 @@ def main():
         edited_model = copy.deepcopy(model); edited_model["slides"][1]["title"] = operations["ops"][0]["text"]; edited_model["slides"][1]["notes"] = operations["ops"][2]["notes"]
         edited_model_path = work / "edited-model.json"; write_json(edited_model_path, edited_model)
         h.run("edited_readback", [SCRIPTS / "verify_deck.py", edited_model_path, edited, "--out", work / "edited-verify.json"])
+        # A supplied deck has its own shape names, not our generated sb-* IDs.
+        # Explicit page/shape mappings allow readback without renaming source objects.
+        external_deck = work / "external-start.pptx"
+        external_prs = Presentation(str(original))
+        external_model = copy.deepcopy(model)
+        for number, (source_slide, wanted) in enumerate(zip(external_prs.slides, external_model["slides"]), 1):
+            for shape in source_slide.shapes:
+                if shape.name.startswith("sb-title-"):
+                    shape.name = f"Organizer Title {number}"
+                elif shape.name.startswith("sb-body-"):
+                    shape.name = f"Organizer Body {number}"
+            wanted["source_slide_number"] = number
+            wanted["title_shape_name"] = f"Organizer Title {number}"
+            wanted["body_shape_name"] = f"Organizer Body {number}"
+        external_prs.save(str(external_deck))
+        external_model_path = work / "external-model.json"; write_json(external_model_path, external_model)
+        h.run("external_original_names_readback", [SCRIPTS / "verify_deck.py", external_model_path, external_deck, "--out", work / "external-verify.json"])
+        assert load_json(work / "external-verify.json")["failures"] == 0
         no_ops = work / "empty.json"; write_json(no_ops, {"ops": []})
         h.run("empty_op_rejected", [SCRIPTS / "edit_deck.py", original, no_ops, "--out", work / "empty_should_not_exist.pptx", "--report", work / "empty-report.json"], 3)
         assert not (work / "empty_should_not_exist.pptx").exists()

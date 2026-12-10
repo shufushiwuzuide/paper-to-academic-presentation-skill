@@ -17,6 +17,20 @@ def named(slide, name):
 def find_error(checks, code, slide, message): checks.append({"status": "fail", "check": code, "slide": slide, "detail": message})
 
 
+def resolve_slide(prs, wanted):
+    """Use the original page number for a supplied starting deck, or generated identity."""
+    number = wanted.get("source_slide_number")
+    if number is not None:
+        if not isinstance(number, int) or isinstance(number, bool) or not 1 <= number <= len(prs.slides):
+            return None
+        return prs.slides[number - 1]
+    return next((s for s in prs.slides if named(s, "sb-title-" + wanted["id"]) is not None), None)
+
+
+def target_shape(slide, original_name, generated_name):
+    return named(slide, original_name) if original_name else named(slide, generated_name)
+
+
 def verify(model, deck_path, template=None, allow_extra=False):
     model = complete_model(model)
     checks = []
@@ -29,12 +43,17 @@ def verify(model, deck_path, template=None, allow_extra=False):
     else: checks.append({"status": "pass", "check": "slide_count", "expected": len(model["slides"]), "actual": len(prs.slides)})
     slide_map = {}
     for i, wanted in enumerate(model["slides"]):
-        prefix = wanted["id"] + ":"
-        actual = next((s for s in prs.slides if named(s, "sb-title-" + wanted["id"]) is not None), None)
+        actual = resolve_slide(prs, wanted)
         if actual is None:
-            find_error(checks, "matching_native_slide", wanted["id"], "no native titled slide with model identity"); continue
+            find_error(checks, "matching_native_slide", wanted["id"], "map source_slide_number and original shape names, or use a generated sb-title identity"); continue
         slide_map[wanted["id"]] = i
-        title = named(actual, "sb-title-" + wanted["id"]); texts = "\n".join(s.text for s in actual.shapes if getattr(s, "has_text_frame", False))
+        title = target_shape(actual, wanted.get("title_shape_name"), "sb-title-" + wanted["id"])
+        body = target_shape(actual, wanted.get("body_shape_name"), "sb-body-" + wanted["id"])
+        managed_names = {shape.name for shape in (title, body) if shape is not None}
+        for kind, shape in (("title", title), ("body", body)):
+            if shape is None:
+                find_error(checks, "mapped_shape_missing", wanted["id"], kind + " shape was not found on the mapped slide")
+        texts = "\n".join(s.text for s in actual.shapes if getattr(s, "has_text_frame", False))
         if wanted["title"] not in texts or wanted["claim"] not in texts: find_error(checks, "title_or_claim_text", wanted["id"], "title or page takeaway is absent from actual text")
         else: checks.append({"status": "pass", "check": "title_and_primary_claim", "slide": wanted["id"]})
         notes_index = list(prs.slides).index(actual)
@@ -63,7 +82,10 @@ def verify(model, deck_path, template=None, allow_extra=False):
             if item.get("kind") == "quantitative" and (str(item.get("display", item.get("value"))) not in texts or item["unit"] not in texts):
                 find_error(checks, "quantitative_number_or_unit", wanted["id"], text)
         for asset in wanted.get("assets", []):
-            picture = named(actual, "sb-asset-" + asset["id"])
+            shape_name = asset.get("shape_name")
+            picture = target_shape(actual, shape_name, "sb-asset-" + asset["id"])
+            if shape_name:
+                managed_names.add(shape_name)
             if picture is None:
                 find_error(checks, "image_object_missing", wanted["id"], asset["id"]); continue
             actual_bytes = picture.image.blob
@@ -83,7 +105,7 @@ def verify(model, deck_path, template=None, allow_extra=False):
         footer = named(actual, "sb-source-footer")
         if footer is None or footer.text != footer_text(wanted): find_error(checks, "source_footer_mapping", wanted["id"], "footer must tie actual slide to source locators without replacing template footers")
         for shape in actual.shapes:
-            if not shape.name.startswith("sb-"): continue
+            if not shape.name.startswith("sb-") and shape.name not in managed_names: continue
             if shape.left is None or shape.top is None or shape.width is None or shape.height is None:
                 find_error(checks, "unresolved_shape_geometry", wanted["id"], shape.name + " has no resolvable rect")
                 continue
@@ -107,7 +129,8 @@ def verify(model, deck_path, template=None, allow_extra=False):
                         if paragraph.font.size.pt < floor: find_error(checks, "font_below_floor", wanted["id"], f"{shape.name}: {paragraph.font.size.pt}pt")
                 if shape.text_frame.auto_size != 0: find_error(checks, "hidden_autofit", wanted["id"], shape.name + " does not explicitly disable automatic font shrinking")
         if wanted.get("table"):
-            tables = [s for s in actual.shapes if getattr(s, "has_table", False) and s.name == "sb-table-" + wanted["id"]]
+            table_name = wanted["table"].get("shape_name") or "sb-table-" + wanted["id"]
+            tables = [s for s in actual.shapes if getattr(s, "has_table", False) and s.name == table_name]
             if not tables: find_error(checks, "editable_table_missing", wanted["id"], "expected a native PowerPoint table, not a bitmap")
             else:
                 table = tables[0].table
@@ -120,10 +143,19 @@ def verify(model, deck_path, template=None, allow_extra=False):
                         for paragraph in cell.text_frame.paragraphs:
                             if not paragraph.font.size or paragraph.font.size.pt < 12: find_error(checks, "table_font_floor", wanted["id"], "source table is too small or font unresolved")
         if assets := wanted.get("assets", []):
-            cap_texts = [named(actual, "sb-caption-" + asset["id"]).text for asset in assets if named(actual, "sb-caption-" + asset["id"]) is not None]
-            if len(cap_texts) != len(assets): find_error(checks, "figure_caption_missing", wanted["id"], "embedded figure lost its source identity/locator")
-            if any(a.get("kind") == "schematic" for a in assets) and not all("非实验数据" in cap_texts[j] for j, a in enumerate(assets) if a.get("kind") == "schematic"):
-                find_error(checks, "schematic_label", wanted["id"], "non-data visual must not masquerade as measured evidence")
+            for asset in assets:
+                caption_name = asset.get("caption_shape_name") or (None if asset.get("shape_name") else "sb-caption-" + asset["id"])
+                caption = named(actual, caption_name) if caption_name else None
+                if caption_name and caption is None:
+                    find_error(checks, "figure_caption_missing", wanted["id"], "embedded figure lost its source identity/locator")
+                elif caption is not None:
+                    evidence = asset.get("evidence") or {}
+                    if evidence.get("source") not in caption.text or evidence.get("locator") not in caption.text:
+                        find_error(checks, "figure_caption_source", wanted["id"], asset["id"])
+                    if asset.get("kind") == "schematic" and "非实验数据" not in caption.text:
+                        find_error(checks, "schematic_label", wanted["id"], "non-data visual must not masquerade as measured evidence")
+                elif asset.get("shape_name") and footer is not None and asset["id"] not in footer.text:
+                    find_error(checks, "external_figure_identity_missing", wanted["id"], "an existing figure needs its id in the source footer or a mapped source caption")
     if template:
         integrity = template_integrity(str(template), str(deck_path))
         if not integrity["unchanged"]: find_error(checks, "template_master_layout_theme", None, json.dumps(integrity))
