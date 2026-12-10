@@ -1,0 +1,129 @@
+{
+  "status": "pass",
+  "pptx": "testwork\\ppt_release_smoke\\example.pptx",
+  "template_path": null,
+  "checks": [
+    {
+      "status": "pass",
+      "check": "native_pptx"
+    },
+    {
+      "status": "pass",
+      "check": "slide_count",
+      "expected": 6,
+      "actual": 6
+    },
+    {
+      "status": "pass",
+      "check": "title_and_primary_claim",
+      "slide": "s01"
+    },
+    {
+      "status": "pass",
+      "check": "notes_quote_source_locator",
+      "slide": "s01",
+      "evidence_items": 1
+    },
+    {
+      "status": "pass",
+      "check": "notes_not_discrete",
+      "slide": "s01",
+      "notes_characters": 497
+    },
+    {
+      "status": "pass",
+      "check": "title_and_primary_claim",
+      "slide": "s02"
+    },
+    {
+      "status": "pass",
+      "check": "notes_quote_source_locator",
+      "slide": "s02",
+      "evidence_items": 1
+    },
+    {
+      "status": "pass",
+      "check": "notes_not_discrete",
+      "slide": "s02",
+      "notes_characters": 493
+    },
+    {
+      "status": "pass",
+      "check": "title_and_primary_claim",
+      "slide": "s03"
+    },
+    {
+      "status": "pass",
+      "check": "notes_quote_source_locator",
+      "slide": "s03",
+      "evidence_items": 2
+    },
+    {
+      "status": "pass",
+      "check": "notes_not_discrete",
+      "slide": "s03",
+      "notes_characters": 617
+    },
+    {
+      "status": "pass",
+      "check": "title_and_primary_claim",
+      "slide": "s04"
+    },
+    {
+      "status": "pass",
+      "check": "notes_quote_source_locator",
+      "slide": "s04",
+      "evidence_items": 5
+    },
+    {
+      "status": "pass",
+      "check": "notes_not_discrete",
+      "slide": "s04",
+      "notes_characters": 788
+    },
+    {
+      "status": "pass",
+      "check": "title_and_primary_claim",
+      "slide": "s05"
+    },
+    {
+      "status": "pass",
+      "check": "notes_quote_source_locator",
+      "slide": "s05",
+      "evidence_items": 1
+    },
+    {
+      "status": "pass",
+      "check": "notes_not_discrete",
+      "slide": "s05",
+      "notes_characters": 572
+    },
+    {
+      "status": "pass",
+      "check": "title_and_primary_claim",
+      "slide": "s06"
+    },
+    {
+      "status": "pass",
+      "check": "notes_quote_source_locator",
+      "slide": "s06",
+      "evidence_items": 1
+    },
+    {
+      "status": "pass",
+      "check": "notes_not_discrete",
+      "slide": "s06",
+      "notes_characters": 466
+    }
+  ],
+  "failures": 0,
+  "checked_slide_ids": [
+    "s01",
+    "s02",
+    "s03",
+    "s04",
+    "s05",
+    "s06"
+  ],
+  "source_boundary": "PPTX structure/evidence placement only; not proof of paper interpretation or actual Office/PDF rendering"
+}

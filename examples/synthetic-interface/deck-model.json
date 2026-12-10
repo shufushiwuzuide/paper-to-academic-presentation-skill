@@ -1,0 +1,212 @@
+{
+  "schema": "source-bound-academic-presentation/1.0",
+  "title": "Synthetic carrier comparison",
+  "audience": "Skill interface reviewers (not a research seminar audience assigned by an official case)",
+  "duration_minutes": 5,
+  "paper_citation": "source.md · synthetic interface fixture v1.0 · nonempirical.",
+  "paper_citation_evidence": {
+    "quote": "Title: Synthetic carrier comparison, interface fixture version 1.0.",
+    "locator": "§SYNTHETIC INTERFACE FIXTURE, title line",
+    "source": "source.md"
+  },
+  "template_path": null,
+  "constraints": {
+    "max_slides": 6
+  },
+  "slides": [
+    {
+      "id": "s01",
+      "role": "title",
+      "template_layout": "Title Slide",
+      "title": "Synthetic carrier comparison",
+      "claim": "Source-bound academic slides.",
+      "claims": [],
+      "notes": {
+        "transition": "Introduce the source as an interface fixture, then separate the supplied question, method and limitations."
+      },
+      "time_seconds": 30,
+      "why_this_page": "anchor the goal and the source identity"
+    },
+    {
+      "id": "s02",
+      "role": "problem",
+      "template_layout": "Title and Content",
+      "title": "Research scope",
+      "claim": "The comparison is in vitro and does not address treatment efficacy.",
+      "evidence_id": "P2",
+      "claim_evidence": {
+        "quote": "This explicitly nonempirical interface fixture poses an in-vitro carrier comparison. It does not address in-vivo treatment efficacy or clinical benefit.",
+        "locator": "§Research question, full paragraph",
+        "source": "source.md",
+        "strength": "weak"
+      },
+      "claims": [],
+      "notes": {
+        "transition": "Start by defining what the material can answer, before discussing its recorded method.",
+        "emphasis": "Retain the in-vitro scope when moving from question to conclusion."
+      },
+      "time_seconds": 40,
+      "why_this_page": "bound what the talk can answer"
+    },
+    {
+      "id": "s03",
+      "role": "method",
+      "template_layout": "Title and Content",
+      "title": "Recorded sequence",
+      "claim": "Encapsulation precedes incubation and normalized measurement.",
+      "evidence_id": "P3",
+      "claim_evidence": {
+        "quote": "The fixture records three steps: encapsulate a common marker, incubate matched cell samples under stated conditions, then measure normalized cell association.",
+        "locator": "§Method record, sentence 1",
+        "source": "source.md",
+        "strength": "weak"
+      },
+      "claims": [
+        {
+          "eid": "E3",
+          "kind": "qualitative",
+          "text": "Method labels alone do not establish mechanism.",
+          "evidence": {
+            "quote": "The method label does not establish mechanism.",
+            "locator": "§Method record, sentence 2",
+            "source": "source.md"
+          }
+        }
+      ],
+      "notes": {
+        "transition": "Use the recorded sequence to explain which measurements enter the result page.",
+        "backup": "If asked about mechanism, point to the explicit boundary in the source rather than adding a biological pathway."
+      },
+      "time_seconds": 50,
+      "why_this_page": "explain which measurements enter the result page"
+    },
+    {
+      "id": "s04",
+      "role": "results",
+      "layout": "table",
+      "template_layout": "Title and Content",
+      "title": "Descriptive comparison",
+      "claim": "Carrier B ranks highest within this synthetic comparison.",
+      "evidence_id": "P4",
+      "claim_evidence": {
+        "quote": "In these synthetic interface records, Carrier B has the largest normalized cell association among the three listed conditions.",
+        "locator": "§Results interpretation, sentence 1",
+        "source": "source.md",
+        "strength": "moderate"
+      },
+      "claims": [
+        {
+          "eid": "E4",
+          "kind": "quantitative",
+          "label": "Carrier B association",
+          "value": 2.0,
+          "display": "2.0",
+          "unit": "a.u.",
+          "evidence": {
+            "quote": "Carrier B | 2.0",
+            "locator": "§Source-data table, Carrier B row",
+            "source": "source.md"
+          }
+        }
+      ],
+      "table": {
+        "columns": [
+          "Carrier",
+          "Normalized cell association (a.u.)"
+        ],
+        "rows": [
+          {
+            "eid": "T1",
+            "cells": [
+              "Control",
+              "1.0"
+            ],
+            "evidence": {
+              "quote": "Control | 1.0",
+              "locator": "§Source-data table, Control row",
+              "source": "source.md"
+            }
+          },
+          {
+            "eid": "T2",
+            "cells": [
+              "Carrier A",
+              "1.4"
+            ],
+            "evidence": {
+              "quote": "Carrier A | 1.4",
+              "locator": "§Source-data table, Carrier A row",
+              "source": "source.md"
+            }
+          },
+          {
+            "eid": "T3",
+            "cells": [
+              "Carrier B",
+              "2.0"
+            ],
+            "evidence": {
+              "quote": "Carrier B | 2.0",
+              "locator": "§Source-data table, Carrier B row",
+              "source": "source.md"
+            }
+          }
+        ]
+      },
+      "notes": {
+        "transition": "Read the conditions first, then the central tendency indicated by the recorded numbers.",
+        "backup": "When asked about variation or significance, use the next limitation rather than implying error bars that were not supplied."
+      },
+      "time_seconds": 70,
+      "why_this_page": "the numeric takeaway with its source table"
+    },
+    {
+      "id": "s05",
+      "role": "conclusion",
+      "template_layout": "Title and Content",
+      "title": "Bounded conclusion",
+      "claim": "The source supports a descriptive difference within this fixture.",
+      "evidence_id": "P5",
+      "claim_evidence": {
+        "quote": "In these synthetic interface records, Carrier B has the largest normalized cell association among the three listed conditions. The ordering is descriptive and does not establish statistical significance.",
+        "locator": "§Results interpretation, complete paragraph",
+        "source": "source.md",
+        "strength": "weak"
+      },
+      "claims": [],
+      "notes": {
+        "transition": "Close with the recorded difference and move immediately to its scope boundary.",
+        "limits": "No inference about in-vivo efficacy, clinical benefit or statistical significance is warranted."
+      },
+      "time_seconds": 40,
+      "why_this_page": "close with the recorded difference"
+    },
+    {
+      "id": "s06",
+      "role": "limitations",
+      "template_layout": "Title and Content",
+      "title": "Limitations",
+      "claim": "Replication, significance and translational efficacy remain unaddressed.",
+      "evidence_id": "P6",
+      "claim_evidence": {
+        "quote": "No replication count, error distribution, significance test, in-vivo treatment outcome or clinical conclusion is supplied.",
+        "locator": "§Limitations, sentence 1",
+        "source": "source.md",
+        "strength": "weak"
+      },
+      "claims": [],
+      "notes": {
+        "transition": "End by naming the information that an additional study would need to supply.",
+        "limits": "Do not invent counts, error bars, treatment outcomes or an empirical evaluation conclusion."
+      },
+      "time_seconds": 40,
+      "why_this_page": "name the missing information an additional study must supply"
+    }
+  ],
+  "time_limit_seconds": 300,
+  "narrative": {
+    "arc": "in-vitro question -> recorded method -> descriptive result -> bounded conclusion -> limitations",
+    "emphasis": "the ordering is descriptive, not a significance or efficacy claim",
+    "cuts": "no in-vivo efficacy, mechanism or clinical conclusion is added"
+  }
+}

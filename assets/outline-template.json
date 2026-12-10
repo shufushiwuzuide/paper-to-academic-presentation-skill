@@ -1,0 +1,19 @@
+{
+  "schema": "source-bound-academic-presentation/1.0",
+  "scope": "Blank outline only; populate from the actual supplied paper, template and task. This is not a study answer.",
+  "title": "",
+  "audience": "",
+  "duration_minutes": null,
+  "paper_citation": "",
+  "paper_citation_evidence": {"quote": "", "locator": "", "source": ""},
+  "template_path": null,
+  "constraints": {"max_slides": null},
+  "slides": [
+    {"id": "s01", "role": "title", "title": "", "claim": "", "claims": [], "notes": {"transition": "", "emphasis": "", "backup": "", "limits": ""}},
+    {"id": "s02", "role": "problem", "title": "", "claim": "", "evidence_id": "", "claim_evidence": {"quote": "", "locator": "", "source": ""}, "claims": [], "notes": {"transition": "", "emphasis": "", "backup": "", "limits": ""}},
+    {"id": "s03", "role": "method", "title": "", "claim": "", "evidence_id": "", "claim_evidence": {"quote": "", "locator": "", "source": ""}, "claims": [], "notes": {"transition": "", "emphasis": "", "backup": "", "limits": ""}},
+    {"id": "s04", "role": "results", "title": "", "claim": "", "evidence_id": "", "claim_evidence": {"quote": "", "locator": "", "source": ""}, "claims": [], "notes": {"transition": "", "emphasis": "", "backup": "", "limits": ""}},
+    {"id": "s05", "role": "conclusion", "title": "", "claim": "", "evidence_id": "", "claim_evidence": {"quote": "", "locator": "", "source": ""}, "claims": [], "notes": {"transition": "", "emphasis": "", "backup": "", "limits": ""}},
+    {"id": "s06", "role": "limitations", "title": "", "claim": "", "evidence_id": "", "claim_evidence": {"quote": "", "locator": "", "source": ""}, "claims": [], "notes": {"transition": "", "emphasis": "", "backup": "", "limits": ""}}
+  ]
+}
